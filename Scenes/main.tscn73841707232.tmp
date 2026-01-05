@@ -1,0 +1,439 @@
+[gd_scene load_steps=10 format=3 uid="uid://cinkuf7opsits"]
+
+[ext_resource type="Script" uid="uid://da1lx45c3u5l5" path="res://scripts/main.gd" id="1_8gbba"]
+[ext_resource type="Texture2D" uid="uid://df1mvkgv416rq" path="res://assets/map.png" id="1_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://c0odkcd1kfm4k" path="res://assets/brown_circle.png" id="2_8gbba"]
+[ext_resource type="Script" uid="uid://bb37g50dj5s7u" path="res://scripts/sites.gd" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://ddha0cxteqrq3" path="res://Scenes/squared_obstacle.tscn" id="4_ynf5e"]
+[ext_resource type="PackedScene" uid="uid://c5xa33v6ffuiu" path="res://Scenes/circular_obstacle.tscn" id="5_hptm8"]
+[ext_resource type="Script" uid="uid://csnbhyuuhbwpv" path="res://scripts/heat_map.gd" id="6_21xkr"]
+[ext_resource type="Script" uid="uid://dxl8ebe4qkc72" path="res://scripts/true_knowldge_graph.gd" id="7_6bp64"]
+[ext_resource type="Script" uid="uid://bq1h5u7bytp6q" path="res://scripts/self_vs_shared_knowledge.gd" id="8_344ge"]
+
+[node name="main" type="Node"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+zoom = Vector2(0.49, 0.49)
+
+[node name="simulation" type="Node" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="simulation"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 111.0
+offset_bottom = 154.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+
+[node name="background" type="Sprite2D" parent="simulation"]
+position = Vector2(855.0001, 480)
+scale = Vector2(1.4843751, 1.4814814)
+texture = ExtResource("1_jjvhh")
+
+[node name="main" type="Node2D" parent="simulation"]
+script = ExtResource("1_8gbba")
+partition_size = 80
+ants_number = 8
+sharing_mode = "GLOBAL"
+communication_raduis_factor = 2
+
+[node name="Sites_node" type="Node2D" parent="simulation/main"]
+script = ExtResource("4_jjvhh")
+
+[node name="food units" type="Node" parent="simulation/main"]
+
+[node name="ants" type="Node" parent="simulation/main"]
+
+[node name="obstacles" type="Node" parent="simulation/main"]
+
+[node name="squaredObstacle" parent="simulation/main/obstacles" instance=ExtResource("4_ynf5e")]
+position = Vector2(-428, 180)
+
+[node name="squaredObstacle4" parent="simulation/main/obstacles" instance=ExtResource("4_ynf5e")]
+position = Vector2(1686, 477)
+scale = Vector2(0.1, 2.1)
+
+[node name="squaredObstacle5" parent="simulation/main/obstacles" instance=ExtResource("4_ynf5e")]
+position = Vector2(17.000122, 460)
+scale = Vector2(0.1, 2.1)
+
+[node name="squaredObstacle2" parent="simulation/main/obstacles" instance=ExtResource("4_ynf5e")]
+position = Vector2(850, 944)
+scale = Vector2(4, 0.1)
+
+[node name="squaredObstacle3" parent="simulation/main/obstacles" instance=ExtResource("4_ynf5e")]
+position = Vector2(873, 20)
+scale = Vector2(4, 0.1)
+
+[node name="circularObstacle" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(-291, 391)
+
+[node name="circularObstacle73" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(21, 36)
+
+[node name="circularObstacle2" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(302, 688)
+
+[node name="circularObstacle3" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(262, 665)
+
+[node name="circularObstacle4" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(530, 480)
+
+[node name="circularObstacle5" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(621, 457.00003)
+
+[node name="circularObstacle6" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(681, 500)
+
+[node name="circularObstacle7" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(675, 560)
+
+[node name="circularObstacle8" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(601, 551)
+
+[node name="circularObstacle9" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(632, 577)
+
+[node name="circularObstacle10" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(909, 229)
+
+[node name="circularObstacle11" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(963.00006, 240)
+
+[node name="circularObstacle12" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(963, 303.00003)
+rotation = 1.3826195
+
+[node name="circularObstacle13" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1300, 371.00003)
+rotation = 1.3826195
+
+[node name="circularObstacle14" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1337.0001, 334)
+rotation = 1.3826195
+
+[node name="circularObstacle15" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1072.0001, 611)
+rotation = 1.3826195
+
+[node name="circularObstacle16" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1015, 622)
+rotation = 1.3826195
+
+[node name="circularObstacle17" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1491, 942)
+rotation = 1.3826195
+
+[node name="circularObstacle18" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1394, 911.00006)
+rotation = 1.3826195
+
+[node name="circularObstacle19" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1431.0001, 917.00006)
+rotation = 1.2475238
+
+[node name="circularObstacle20" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1363.0001, 874)
+rotation = 2.5895123
+
+[node name="circularObstacle21" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1320.0001, 871.00006)
+rotation = 2.5895123
+
+[node name="circularObstacle22" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1320.0001, 871.00006)
+rotation = 3.7480855
+
+[node name="circularObstacle23" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1269, 900)
+rotation = 3.7480855
+
+[node name="circularObstacle24" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1203, 905.99994)
+rotation = 3.7480855
+
+[node name="circularObstacle25" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(749.0001, 843.00006)
+rotation = 3.7480855
+
+[node name="circularObstacle26" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(703, 845.9999)
+rotation = 3.7480855
+
+[node name="circularObstacle27" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(669, 863)
+rotation = 4.6080585
+
+[node name="circularObstacle28" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(609.00006, 903.00006)
+rotation = 4.6080585
+
+[node name="circularObstacle29" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(538, 906)
+rotation = 4.6080585
+
+[node name="circularObstacle30" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(738, 909.00006)
+rotation = 4.6080585
+
+[node name="circularObstacle31" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(821, 909)
+rotation = 4.6080585
+
+[node name="circularObstacle32" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(898, 915)
+rotation = 4.6080585
+
+[node name="circularObstacle33" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1009, 926.00006)
+rotation = 4.6080585
+
+[node name="circularObstacle34" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(142.00006, 923.00006)
+rotation = 4.6080585
+
+[node name="circularObstacle35" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(85.00003, 883.00006)
+rotation = 7.287325
+
+[node name="circularObstacle36" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(48, 846)
+rotation = 7.287325
+
+[node name="circularObstacle37" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(82, 370.00006)
+rotation = 7.287325
+
+[node name="circularObstacle38" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(267, 337.00006)
+rotation = 7.287325
+
+[node name="circularObstacle39" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(154, 331.00003)
+rotation = 7.287325
+
+[node name="circularObstacle40" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(207, 290)
+rotation = 7.287325
+
+[node name="circularObstacle41" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(131.00003, 272.00003)
+rotation = 7.287325
+
+[node name="circularObstacle42" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(71, 270)
+rotation = 9.160865
+
+[node name="circularObstacle43" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(77, 204)
+rotation = 9.160865
+
+[node name="circularObstacle44" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(59.000008, 144)
+rotation = 9.160865
+
+[node name="circularObstacle45" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(63.000004, 99)
+rotation = 9.160865
+
+[node name="circularObstacle46" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(77, 31)
+rotation = 9.160865
+
+[node name="circularObstacle47" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(250, 33)
+rotation = 9.160865
+
+[node name="circularObstacle48" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(314, 53.999996)
+rotation = 9.160865
+
+[node name="circularObstacle49" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(392, 42.000004)
+rotation = 9.160865
+
+[node name="circularObstacle50" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(474, 43.999996)
+rotation = 9.160865
+
+[node name="circularObstacle51" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(577, 44.000004)
+rotation = 9.160865
+
+[node name="circularObstacle52" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(536, 49.999996)
+rotation = 9.160865
+
+[node name="circularObstacle53" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(653, 33.99999)
+rotation = 9.160865
+
+[node name="circularObstacle54" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(729, 18.000011)
+rotation = 9.160865
+
+[node name="circularObstacle55" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(811, 13.999989)
+rotation = 9.160865
+
+[node name="circularObstacle56" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(879, 9.999981)
+rotation = 9.160865
+
+[node name="circularObstacle57" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(949, 9.999973)
+rotation = 9.160865
+
+[node name="circularObstacle58" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1025, -2.0000038)
+rotation = 9.160865
+
+[node name="circularObstacle59" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1080, -2.0000267)
+rotation = 9.160865
+
+[node name="circularObstacle60" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1133, -2.0000038)
+rotation = 9.160865
+
+[node name="circularObstacle61" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1605, -2.0000267)
+rotation = 9.160865
+
+[node name="circularObstacle62" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1677, 52.999966)
+rotation = 9.160865
+
+[node name="circularObstacle63" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1680.9999, 139)
+rotation = 9.160865
+
+[node name="circularObstacle64" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1677, 224.99997)
+rotation = 9.160865
+
+[node name="circularObstacle65" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1674.9999, 307)
+rotation = 9.160865
+
+[node name="circularObstacle66" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1675.0001, 380.99994)
+rotation = 9.160865
+
+[node name="circularObstacle67" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1693, 470.99997)
+rotation = 9.160865
+
+[node name="circularObstacle68" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1705, 559)
+rotation = 9.160865
+
+[node name="circularObstacle69" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1705, 613.9999)
+rotation = 9.160865
+
+[node name="circularObstacle70" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1703.0001, 679.99994)
+rotation = 9.160865
+
+[node name="circularObstacle71" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1701.0001, 732.99994)
+rotation = 9.160865
+
+[node name="circularObstacle72" parent="simulation/main/obstacles" instance=ExtResource("5_hptm8")]
+position = Vector2(1701.0001, 732.99994)
+rotation = 9.160865
+
+[node name="nest" type="Node2D" parent="simulation/main"]
+top_level = true
+position = Vector2(1500, 800)
+scale = Vector2(1.685, 1.685)
+
+[node name="Sprite2D" type="Sprite2D" parent="simulation/main/nest"]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_8gbba")
+
+[node name="count" type="Label" parent="simulation/main/nest"]
+offset_left = -20.0
+offset_top = -12.0
+offset_right = 20.0
+offset_bottom = 11.0
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="EndPopup" type="AcceptDialog" parent="simulation/main"]
+oversampling_override = 1.0
+position = Vector2i(660, 380)
+size = Vector2i(300, 150)
+
+[node name="popup_msg" type="Label" parent="simulation/main/EndPopup"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 292.0
+offset_bottom = 101.0
+text = "sss"
+
+[node name="Node2D" type="Node2D" parent="simulation/main"]
+
+[node name="heat map" type="Node2D" parent="."]
+position = Vector2(775, 1093)
+script = ExtResource("6_21xkr")
+
+[node name="title" type="Label" parent="heat map"]
+offset_left = -761.0
+offset_top = 8.0
+offset_right = 27.0
+offset_bottom = 145.0
+theme_override_font_sizes/font_size = 75
+text = "knowledge heatmap"
+
+[node name="map legend" type="RichTextLabel" parent="heat map"]
+offset_left = -722.0
+offset_top = 159.0
+offset_right = -130.0
+offset_bottom = 386.0
+theme_override_font_sizes/normal_font_size = 50
+text = "🔵 negative knowledge
+🔴 positive knowledge
+🟢 positive belife"
+
+[node name="true knowldge graph" type="Node2D" parent="."]
+position = Vector2(1940, 115)
+script = ExtResource("7_6bp64")
+graph_height = 500
+max_points = 100.0
+
+[node name="title" type="Label" parent="true knowldge graph"]
+offset_left = 36.0
+offset_top = -120.0
+offset_right = 1280.0
+offset_bottom = 17.0
+theme_override_font_sizes/font_size = 80
+text = "Truth Convergence Graph"
+
+[node name="self vs shared knowledge" type="Node2D" parent="."]
+position = Vector2(1988, 890)
+script = ExtResource("8_344ge")
+
+[node name="title" type="Label" parent="self vs shared knowledge"]
+offset_left = 12.0
+offset_top = -155.0
+offset_right = 1256.0
+offset_bottom = -18.0
+theme_override_font_sizes/font_size = 80
+text = "knowledge percentage graph"
+
+[node name="map legend" type="RichTextLabel" parent="self vs shared knowledge"]
+offset_left = 231.0
+offset_top = 570.0
+offset_right = 823.0
+offset_bottom = 731.0
+theme_override_font_sizes/normal_font_size = 50
+text = "🔵 explored knowledge
+🔴 received knowledge"

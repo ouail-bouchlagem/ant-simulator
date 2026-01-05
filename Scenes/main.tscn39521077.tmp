@@ -1,0 +1,90 @@
+[gd_scene load_steps=5 format=3 uid="uid://cinkuf7opsits"]
+
+[ext_resource type="Script" uid="uid://da1lx45c3u5l5" path="res://scripts/main.gd" id="1_8gbba"]
+[ext_resource type="Texture2D" uid="uid://c0odkcd1kfm4k" path="res://assets/brown_circle.png" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://c5xa33v6ffuiu" path="res://Scenes/static_obstacle.tscn" id="3_jjvhh"]
+[ext_resource type="Script" uid="uid://bb37g50dj5s7u" path="res://scripts/sites.gd" id="4_jjvhh"]
+
+[node name="main" type="Node"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+color = Color(0.7254902, 0.6117647, 0.5882353, 1)
+
+[node name="main" type="Node2D" parent="."]
+script = ExtResource("1_8gbba")
+partition_size = 50
+ants_number = 20
+
+[node name="obstacles" type="Node" parent="main"]
+
+[node name="StaticObstacle" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(-229, 129)
+
+[node name="StaticObstacle2" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(565, -6.000001)
+scale = Vector2(3, 0.3)
+
+[node name="StaticObstacle3" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(588.00006, 665.99994)
+scale = Vector2(3, 0.3)
+
+[node name="StaticObstacle4" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(1163, 328)
+scale = Vector2(0.3, 2)
+
+[node name="StaticObstacle5" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(-9, 318)
+scale = Vector2(0.3, 2)
+
+[node name="StaticObstacle6" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(566, 727)
+scale = Vector2(0.3, 2)
+
+[node name="StaticObstacle7" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(688, 250.00002)
+rotation = -2.1554816
+scale = Vector2(0.2, 0.78)
+
+[node name="StaticObstacle9" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(289, 363)
+rotation = -2.032174
+scale = Vector2(0.2, 0.78)
+
+[node name="StaticObstacle8" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(89, 182.00005)
+rotation = -2.1554816
+scale = Vector2(0.2, 0.78)
+
+[node name="Sites_node" type="Node2D" parent="main"]
+script = ExtResource("4_jjvhh")
+
+[node name="food units" type="Node" parent="main"]
+
+[node name="ants" type="Node" parent="main"]
+
+[node name="nest" type="Node2D" parent="main"]
+position = Vector2(1040, 576)
+
+[node name="Sprite2D" type="Sprite2D" parent="main/nest"]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_8gbba")
+
+[node name="count" type="Label" parent="main/nest"]
+offset_left = -20.0
+offset_top = -12.0
+offset_right = 20.0
+offset_bottom = 11.0
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndPopup" type="AcceptDialog" parent="main"]
+dialog_text = "All food collected!"
+
+[node name="Node2D" type="Node2D" parent="main"]

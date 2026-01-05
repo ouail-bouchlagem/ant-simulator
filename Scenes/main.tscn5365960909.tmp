@@ -1,0 +1,161 @@
+[gd_scene load_steps=5 format=3 uid="uid://cinkuf7opsits"]
+
+[ext_resource type="Script" uid="uid://da1lx45c3u5l5" path="res://scripts/main.gd" id="1_8gbba"]
+[ext_resource type="Texture2D" uid="uid://c0odkcd1kfm4k" path="res://assets/brown_circle.png" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://c5xa33v6ffuiu" path="res://Scenes/static_obstacle.tscn" id="3_jjvhh"]
+[ext_resource type="Script" uid="uid://bb37g50dj5s7u" path="res://scripts/sites.gd" id="4_jjvhh"]
+
+[node name="main" type="Node"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+color = Color(0.7254902, 0.6117647, 0.5882353, 1)
+
+[node name="main" type="Node2D" parent="."]
+script = ExtResource("1_8gbba")
+partition_size = 50
+ants_number = 10
+
+[node name="obstacles" type="Node" parent="main"]
+
+[node name="StaticObstacle" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(-229, 129)
+
+[node name="StaticObstacle2" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(583.00006, -35.000004)
+scale = Vector2(3, 0.3)
+
+[node name="StaticObstacle3" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(593.00006, 666.00006)
+scale = Vector2(3, 0.3)
+
+[node name="StaticObstacle4" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(1184, 336)
+scale = Vector2(0.3, 2)
+
+[node name="StaticObstacle5" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(-40, 320)
+scale = Vector2(0.3, 2)
+
+[node name="StaticObstacle7" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(553.00006, 253.99997)
+rotation = -0.9614266
+scale = Vector2(0.135, 0.53)
+
+[node name="StaticObstacle9" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(38, 365)
+rotation = -2.0061707
+scale = Vector2(0.145, 0.67)
+
+[node name="StaticObstacle22" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(224, 294.00003)
+rotation = -1.6877334
+scale = Vector2(0.07, 0.323)
+
+[node name="StaticObstacle8" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(492.00003, 163)
+rotation = -2.730748
+scale = Vector2(0.11, 0.445)
+
+[node name="StaticObstacle10" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(463.99997, 431.99997)
+rotation = -0.5846853
+scale = Vector2(0.135, 0.55)
+
+[node name="StaticObstacle18" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(237.00003, 434)
+rotation = -0.5846853
+scale = Vector2(0.18, 0.18)
+
+[node name="StaticObstacle24" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(683.00006, 174.99997)
+rotation = -0.5846853
+scale = Vector2(0.18, 0.18)
+
+[node name="StaticObstacle20" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(148, 281)
+rotation = -0.5846853
+scale = Vector2(0.18, 0.18)
+
+[node name="StaticObstacle19" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(321, 527)
+rotation = -0.5846853
+scale = Vector2(0.115, 0.115)
+
+[node name="StaticObstacle21" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(244.99997, 131)
+rotation = -0.5846853
+scale = Vector2(0.115, 0.115)
+
+[node name="StaticObstacle14" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(659, 633)
+rotation = 0.2443461
+scale = Vector2(0.075, 0.51)
+
+[node name="StaticObstacle11" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(842, 409.00006)
+rotation = -2.3335052
+scale = Vector2(0.09, 0.351)
+
+[node name="StaticObstacle17" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(815, 377.00006)
+rotation = -3.817035
+scale = Vector2(0.05, 0.195)
+
+[node name="StaticObstacle16" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(987.9999, 343)
+rotation = -3.192207
+scale = Vector2(0.095, 0.371)
+
+[node name="StaticObstacle23" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(676, 482)
+rotation = -3.192207
+scale = Vector2(0.095, 0.371)
+
+[node name="StaticObstacle15" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(958, 446)
+rotation = -2.2671826
+scale = Vector2(0.085, 0.332)
+
+[node name="StaticObstacle12" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(903.99994, 119.99997)
+rotation = -1.9355701
+scale = Vector2(0.115, 0.55)
+
+[node name="StaticObstacle13" parent="main/obstacles" instance=ExtResource("3_jjvhh")]
+position = Vector2(853, 215.00003)
+rotation = -3.515093
+scale = Vector2(0.09, 0.495)
+
+[node name="Sites_node" type="Node2D" parent="main"]
+script = ExtResource("4_jjvhh")
+
+[node name="food units" type="Node" parent="main"]
+
+[node name="ants" type="Node" parent="main"]
+
+[node name="nest" type="Node2D" parent="main"]
+position = Vector2(1040, 576)
+
+[node name="Sprite2D" type="Sprite2D" parent="main/nest"]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_8gbba")
+
+[node name="count" type="Label" parent="main/nest"]
+offset_left = -20.0
+offset_top = -12.0
+offset_right = 20.0
+offset_bottom = 11.0
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndPopup" type="AcceptDialog" parent="main"]
+dialog_text = "All food collected!"
+
+[node name="Node2D" type="Node2D" parent="main"]

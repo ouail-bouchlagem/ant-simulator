@@ -1,0 +1,420 @@
+[gd_scene load_steps=9 format=3 uid="uid://cinkuf7opsits"]
+
+[ext_resource type="Script" uid="uid://da1lx45c3u5l5" path="res://scripts/main.gd" id="1_8gbba"]
+[ext_resource type="Texture2D" uid="uid://df1mvkgv416rq" path="res://assets/map.png" id="1_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://c0odkcd1kfm4k" path="res://assets/brown_circle.png" id="2_8gbba"]
+[ext_resource type="Script" uid="uid://bb37g50dj5s7u" path="res://scripts/sites.gd" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://c5xa33v6ffuiu" path="res://Scenes/static_obstacle.tscn" id="4_kry3j"]
+[ext_resource type="Script" uid="uid://csnbhyuuhbwpv" path="res://scripts/heat_map.gd" id="6_21xkr"]
+[ext_resource type="Script" uid="uid://dxl8ebe4qkc72" path="res://scripts/true_knowldge_graph.gd" id="7_6bp64"]
+[ext_resource type="Script" uid="uid://bq1h5u7bytp6q" path="res://scripts/self_vs_shared_knowledge.gd" id="8_344ge"]
+
+[node name="main" type="Node"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+zoom = Vector2(0.49, 0.49)
+
+[node name="simulation" type="Node" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="simulation"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+
+[node name="background" type="Sprite2D" parent="simulation"]
+position = Vector2(576, 324)
+scale = Vector2(0.99999994, 1)
+texture = ExtResource("1_jjvhh")
+
+[node name="main" type="Node2D" parent="simulation"]
+script = ExtResource("1_8gbba")
+partition_size = 50
+ants_number = 5
+
+[node name="Sites_node" type="Node2D" parent="simulation/main"]
+script = ExtResource("4_jjvhh")
+
+[node name="food units" type="Node" parent="simulation/main"]
+
+[node name="ants" type="Node" parent="simulation/main"]
+
+[node name="obstacles" type="Node" parent="simulation/main"]
+
+[node name="StaticObstacle" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(-120.00001, 180)
+
+[node name="StaticObstacle2" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(-120.00001, 180)
+
+[node name="StaticObstacle3" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(-120.00001, 180)
+
+[node name="StaticObstacle4" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(-120.00001, 180)
+
+[node name="StaticObstacle5" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(570, 140)
+scale = Vector2(0.23, 0.23)
+
+[node name="StaticObstacle67" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(660, 227)
+scale = Vector2(0.23, 0.23)
+
+[node name="StaticObstacle68" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(630, 175)
+scale = Vector2(0.23, 0.23)
+
+[node name="StaticObstacle69" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(682, 159)
+scale = Vector2(0.23, 0.23)
+
+[node name="StaticObstacle70" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(624, 143)
+scale = Vector2(0.23, 0.23)
+
+[node name="StaticObstacle71" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(624, 143)
+scale = Vector2(0.23, 0.23)
+
+[node name="StaticObstacle13" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(150, 210)
+
+[node name="StaticObstacle14" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(76, 190.00002)
+
+[node name="StaticObstacle15" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(31, 196.00002)
+
+[node name="StaticObstacle16" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(39, 210.00002)
+
+[node name="StaticObstacle17" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(31, 140.00002)
+
+[node name="StaticObstacle18" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(39.000004, 91)
+
+[node name="StaticObstacle19" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(143, 6.000004)
+
+[node name="StaticObstacle21" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(210, 29.999992)
+rotation = -1.0471976
+
+[node name="StaticObstacle22" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(233, 29.999992)
+rotation = -1.0471976
+
+[node name="StaticObstacle23" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(300, 6.000002)
+rotation = -1.0471976
+
+[node name="StaticObstacle24" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(360, 6.000005)
+rotation = -1.0471976
+
+[node name="StaticObstacle25" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(419.99997, 5.9999943)
+rotation = -1.0471976
+
+[node name="StaticObstacle26" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(509.99997, -7.0000234)
+rotation = -1.0471976
+
+[node name="StaticObstacle27" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(600, -6.9999967)
+rotation = -1.0471976
+
+[node name="StaticObstacle28" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(690, 5.2452087e-06)
+rotation = -1.0471976
+
+[node name="StaticObstacle29" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(785.99994, -7.000006)
+rotation = -1.0471976
+
+[node name="StaticObstacle30" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(879.9998, -7.0000234)
+rotation = -1.0471976
+
+[node name="StaticObstacle31" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(974.99994, -30.000008)
+rotation = -1.0471976
+
+[node name="StaticObstacle32" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(1050, -30.00002)
+rotation = -1.0471976
+
+[node name="StaticObstacle33" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(1109.9999, 5.999935)
+rotation = -1.0471976
+
+[node name="StaticObstacle34" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(1140, 91.999985)
+rotation = -1.0471976
+
+[node name="StaticObstacle35" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(1140, 179.99995)
+rotation = -1.0471976
+
+[node name="StaticObstacle36" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(1140, 278)
+rotation = -1.0471976
+
+[node name="StaticObstacle37" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(1169.9999, 359.99997)
+rotation = -1.0471976
+
+[node name="StaticObstacle38" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(1169.9999, 419.99997)
+rotation = -1.0471976
+
+[node name="StaticObstacle39" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(1170, 479.99994)
+rotation = -1.0471976
+
+[node name="StaticObstacle40" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(1170, 566)
+rotation = -1.0471976
+
+[node name="StaticObstacle41" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(1140, 659.99994)
+rotation = -1.0471976
+
+[node name="StaticObstacle42" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(1020, 660)
+rotation = -1.0471976
+
+[node name="StaticObstacle43" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(974.99994, 647.99994)
+rotation = -1.0471976
+
+[node name="StaticObstacle44" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(974.99994, 647.99994)
+rotation = -0.2617994
+
+[node name="StaticObstacle45" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(920.00006, 600.00006)
+rotation = -0.2617994
+
+[node name="StaticObstacle46" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(880.00006, 600.00006)
+rotation = -0.2617994
+
+[node name="StaticObstacle47" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(880.00006, 600.00006)
+rotation = 0.5235988
+
+[node name="StaticObstacle48" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(840, 648)
+rotation = 0.5235988
+
+[node name="StaticObstacle49" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(840, 648)
+rotation = 2.8797934
+
+[node name="StaticObstacle50" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(780, 668)
+rotation = 2.8797934
+
+[node name="StaticObstacle51" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(719.99994, 659.99994)
+rotation = 2.8797934
+
+[node name="StaticObstacle52" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(630, 659.99994)
+rotation = 2.8797934
+
+[node name="StaticObstacle53" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(564, 629.99994)
+rotation = 2.8797934
+
+[node name="StaticObstacle54" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(510, 600)
+rotation = 2.8797934
+
+[node name="StaticObstacle12" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(413, 270)
+scale = Vector2(0.4, 0.33)
+
+[node name="StaticObstacle6" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(210, 498)
+
+[node name="StaticObstacle7" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(720, 420.00003)
+scale = Vector2(0.425, 0.3)
+
+[node name="StaticObstacle8" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(880.00006, 239.99997)
+scale = Vector2(0.42, 0.445)
+
+[node name="StaticObstacle9" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(210, 210)
+scale = Vector2(0.2, 0.226)
+
+[node name="StaticObstacle10" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(480, 300)
+scale = Vector2(0.375, 0.49)
+
+[node name="StaticObstacle11" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(450.00003, 600)
+
+[node name="StaticObstacle72" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(450.00003, 600)
+
+[node name="StaticObstacle55" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(420.00003, 630)
+
+[node name="StaticObstacle56" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(479.99997, 570)
+rotation = 0.7853982
+
+[node name="StaticObstacle57" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(329.99997, 668)
+rotation = 0.7853982
+
+[node name="StaticObstacle58" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(270.00003, 668)
+rotation = 0.7853982
+
+[node name="StaticObstacle59" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(179.99997, 668)
+rotation = 0.7853982
+
+[node name="StaticObstacle60" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(107.00003, 660)
+rotation = 0.7853982
+
+[node name="StaticObstacle61" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(39.00003, 630)
+rotation = 0.7853982
+
+[node name="StaticObstacle62" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(0, 540)
+rotation = 0.7853982
+
+[node name="StaticObstacle63" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(-28, 479.99994)
+rotation = 0.7853982
+
+[node name="StaticObstacle64" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(-27.999985, 410)
+rotation = 0.7853982
+
+[node name="StaticObstacle65" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(-28.000015, 340)
+rotation = 0.7853982
+
+[node name="StaticObstacle66" parent="simulation/main/obstacles" instance=ExtResource("4_kry3j")]
+visible = false
+position = Vector2(-28, 278)
+rotation = 0.7853982
+
+[node name="nest" type="Node2D" parent="simulation/main"]
+position = Vector2(900, 510)
+
+[node name="Sprite2D" type="Sprite2D" parent="simulation/main/nest"]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_8gbba")
+
+[node name="count" type="Label" parent="simulation/main/nest"]
+offset_left = -20.0
+offset_top = -12.0
+offset_right = 20.0
+offset_bottom = 11.0
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="EndPopup" type="AcceptDialog" parent="simulation/main"]
+dialog_text = "All food collected!"
+
+[node name="Node2D" type="Node2D" parent="simulation/main"]
+
+[node name="heat map" type="Node2D" parent="."]
+position = Vector2(0, 690)
+script = ExtResource("6_21xkr")
+
+[node name="true knowldge graph" type="Node2D" parent="."]
+position = Vector2(1152, 0)
+script = ExtResource("7_6bp64")
+max_points = 100.0
+
+[node name="self vs shared knowledge" type="Node2D" parent="."]
+script = ExtResource("8_344ge")

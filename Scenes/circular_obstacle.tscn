@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://c5xa33v6ffuiu"]
+
+[ext_resource type="Script" uid="uid://cq4jgd3iyfn8q" path="res://scripts/static_obstacle.gd" id="1_mj7sk"]
+[ext_resource type="Texture2D" uid="uid://c0u4o4eejj3pc" path="res://assets/brown circle.png" id="2_ca44c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4ubjj"]
+radius = 504.30063
+
+[node name="circularObstacle" type="StaticBody2D" groups=["obstacle"]]
+scale = Vector2(0.3, 0.3)
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_mj7sk")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(0.375, 0.375)
+texture = ExtResource("2_ca44c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 2.8357446
+scale = Vector2(0.485, 0.485)
+shape = SubResource("CircleShape2D_4ubjj")

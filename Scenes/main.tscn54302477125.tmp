@@ -1,0 +1,82 @@
+[gd_scene load_steps=8 format=3 uid="uid://cinkuf7opsits"]
+
+[ext_resource type="Script" uid="uid://da1lx45c3u5l5" path="res://scripts/main.gd" id="1_8gbba"]
+[ext_resource type="Texture2D" uid="uid://df1mvkgv416rq" path="res://assets/map.png" id="1_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://c0odkcd1kfm4k" path="res://assets/brown_circle.png" id="2_8gbba"]
+[ext_resource type="Script" uid="uid://bb37g50dj5s7u" path="res://scripts/sites.gd" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://csnbhyuuhbwpv" path="res://scripts/heat_map.gd" id="6_21xkr"]
+[ext_resource type="Script" uid="uid://dxl8ebe4qkc72" path="res://scripts/true_knowldge_graph.gd" id="7_6bp64"]
+[ext_resource type="Script" uid="uid://bq1h5u7bytp6q" path="res://scripts/self_vs_shared_knowledge.gd" id="8_344ge"]
+
+[node name="main" type="Node"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+zoom = Vector2(0.49, 0.49)
+
+[node name="simulation" type="Node" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="simulation"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+
+[node name="background" type="Sprite2D" parent="simulation"]
+position = Vector2(855.0001, 480)
+scale = Vector2(1.4843751, 1.4814814)
+texture = ExtResource("1_jjvhh")
+
+[node name="main" type="Node2D" parent="simulation"]
+script = ExtResource("1_8gbba")
+partition_size = 50
+ants_number = 5
+
+[node name="Sites_node" type="Node2D" parent="simulation/main"]
+script = ExtResource("4_jjvhh")
+
+[node name="food units" type="Node" parent="simulation/main"]
+
+[node name="ants" type="Node" parent="simulation/main"]
+
+[node name="obstacles" type="Node" parent="simulation/main"]
+
+[node name="nest" type="Node2D" parent="simulation/main"]
+position = Vector2(1500, 800)
+scale = Vector2(1.685, 1.685)
+
+[node name="Sprite2D" type="Sprite2D" parent="simulation/main/nest"]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_8gbba")
+
+[node name="count" type="Label" parent="simulation/main/nest"]
+offset_left = -20.0
+offset_top = -12.0
+offset_right = 20.0
+offset_bottom = 11.0
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="EndPopup" type="AcceptDialog" parent="simulation/main"]
+dialog_text = "All food collected!"
+
+[node name="Node2D" type="Node2D" parent="simulation/main"]
+
+[node name="heat map" type="Node2D" parent="."]
+position = Vector2(390, 990)
+script = ExtResource("6_21xkr")
+
+[node name="true knowldge graph" type="Node2D" parent="."]
+position = Vector2(1860, 240)
+script = ExtResource("7_6bp64")
+max_points = 100.0
+
+[node name="self vs shared knowledge" type="Node2D" parent="."]
+position = Vector2(1980, 990)
+scale = Vector2(3.5, 3.5)
+script = ExtResource("8_344ge")

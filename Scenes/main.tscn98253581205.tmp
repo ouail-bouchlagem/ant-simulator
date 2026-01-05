@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3 uid="uid://cinkuf7opsits"]
+
+[ext_resource type="Script" uid="uid://da1lx45c3u5l5" path="res://scripts/main.gd" id="1_8gbba"]
+[ext_resource type="PackedScene" uid="uid://duu0ufvtbft37" path="res://Scenes/ant.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://cqwu8lwygif1h" path="res://Scenes/food.tscn" id="2_bo1nx"]
+[ext_resource type="Script" uid="uid://bb37g50dj5s7u" path="res://scripts/sites.gd" id="4_jjvhh"]
+
+[node name="main" type="Node"]
+script = ExtResource("1_8gbba")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7254902, 0.6117647, 0.5882353, 1)
+
+[node name="nest" type="Node2D" parent="."]
+position = Vector2(584, 320)
+
+[node name="ants" type="Node" parent="."]
+
+[node name="Ant1" parent="ants" instance=ExtResource("1_jjgbg")]
+position = Vector2(80, 528)
+
+[node name="Ant2" parent="ants" instance=ExtResource("1_jjgbg")]
+position = Vector2(152, 448)
+
+[node name="Ant3" parent="ants" instance=ExtResource("1_jjgbg")]
+position = Vector2(184, 568)
+
+[node name="food units" type="Node" parent="."]
+
+[node name="food1" parent="food units" instance=ExtResource("2_bo1nx")]
+position = Vector2(88, 80)
+
+[node name="food2" parent="food units" instance=ExtResource("2_bo1nx")]
+position = Vector2(128, 128)
+
+[node name="food3" parent="food units" instance=ExtResource("2_bo1nx")]
+position = Vector2(88, 104)
+
+[node name="food4" parent="food units" instance=ExtResource("2_bo1nx")]
+position = Vector2(104, 104)
+
+[node name="Sites_node" type="Node2D" parent="."]
+script = ExtResource("4_jjvhh")
